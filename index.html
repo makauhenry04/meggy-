@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Meggy 💕 Thy Beloved Sis</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+      color: white;
+      text-align: center;
+      transition: background-image 1.5s ease-in-out;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.45); z-index: 2; }
+
+    .hearts-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 3; }
+
+    .floating-heart {
+      position: absolute;
+      font-size: 2.8rem;
+      opacity: 0.8;
+      animation: floatHeart linear infinite;
+      z-index: 4;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(120vh) rotate(0deg); }
+      100% { transform: translateY(-180px) rotate(720deg); }
+    }
+
+    .container { position: relative; z-index: 10; padding: 40px 20px; max-width: 1000px; margin: 0 auto; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.2rem;
+      text-shadow: 0 6px 25px rgba(0,0,0,0.7);
+      margin-bottom: 8px;
+    }
+
+    .subtitle { font-size: 1.7rem; margin-bottom: 35px; text-shadow: 0 3px 15px rgba(0,0,0,0.6); }
+
+    .btn {
+      background: rgba(255,255,255,0.95);
+      color: #ff6b9d;
+      border: none;
+      padding: 18px 50px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+      transition: 0.4s;
+    }
+
+    .btn:hover { transform: scale(1.12) rotate(5deg); }
+
+    .message {
+      margin: 45px auto;
+      font-size: 1.5rem;
+      line-height: 1.8;
+      max-width: 720px;
+      opacity: 0;
+      transition: opacity 2s;
+      background: rgba(255,255,255,0.28);
+      padding: 35px;
+      border-radius: 28px;
+      backdrop-filter: blur(15px);
+    }
+
+    .message.show { opacity: 1; }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin: 45px 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .gallery img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    .gallery img:hover { transform: scale(1.15) rotate(7deg); }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.88);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: white;
+      color: #333;
+      max-width: 860px;
+      width: 92%;
+      border-radius: 28px;
+      padding: 40px 35px;
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.7);
+      animation: popIn 0.6s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.6) translateY(40px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-image {
+      width: 340px;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 15px 45px rgba(0,0,0,0.35);
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .modal-text {
+      flex: 1;
+      text-align: left;
+      padding-top: 10px;
+    }
+
+    .modal-content h2 {
+      color: #ff6b9d;
+      font-size: 2.25rem;
+      margin-bottom: 22px;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .quote {
+      font-size: 1.42rem;
+      font-style: italic;
+      line-height: 1.78;
+      color: #444;
+      min-height: 240px;
+      opacity: 0;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2.8rem;
+      cursor: pointer;
+      color: #aaa;
+    }
+
+    .close:hover { color: #ff6b9d; }
+  </style>
+</head>
+<body id="mainBody" style="background-image: url('images/m8.jpg');">
+
+  <div class="overlay"></div>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <div class="container">
+    <h1>Meggy, My Beloved Sister 💖</h1>
+    <p class="subtitle">A special surprise made with love just for thee</p>
+    
+    <button class="btn" id="surpriseBtn" onclick="launchMainSurprise()">Click for Thy Surprise ❤️</button>
+
+    <div class="message" id="mainMessage"></div>
+
+    <!-- Gallery -->
+    <div class="gallery" id="gallery">
+      <img src="images/m4.jpg" onclick="unlockSurprise(0)" alt="m4">
+      <img src="images/m11.jpg" onclick="unlockSurprise(1)" alt="m11">
+      <img src="images/m7.jpg" onclick="unlockSurprise(2)" alt="m7">
+      <img src="images/m5.jpg" onclick="unlockSurprise(3)" alt="m5">
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">×</span>
+      
+      <img id="modalImage" class="modal-image" src="" alt="Special Memory">
+
+      <div class="modal-text">
+        <h2 id="modalTitle"></h2>
+        <div class="quote" id="modalQuote"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Music -->
+  <audio id="song1" loop><source src="audio/song1.mp3" type="audio/mpeg"></audio>
+  <audio id="song2" loop><source src="audio/song2.mp3" type="audio/mpeg"></audio>
+  <audio id="song3" loop><source src="audio/song3.mp3" type="audio/mpeg"></audio>   <!-- New song for the button -->
+
+  <script>
+    let currentStage = -1;
+    let surpriseClickCount = 0;
+
+    const surprises = [
+      {
+        bg: "images/m8.jpg",
+        image: "images/m4.jpg",
+        song: "song1",
+        title: "My Beautiful Sister Meggy",
+        quote: "Thou art a shining light unto me, and thy smile bringeth joy to my heart."
+      },
+      {
+        bg: "images/m9.jpg",
+        image: "images/m11.jpg",
+        song: "song2",
+        title: "My Sister in Christ",
+        quote: "Thou art my beloved sister, and I thank the Lord daily for thy presence in my life."
+      },
+      {
+        bg: "images/m10.jpg",
+        image: "images/m7.jpg",
+        song: "song1",
+        title: "Forever Thine",
+        quote: "No matter what cometh, thou shalt always be my favorite person. I love thee dearly."
+      },
+      {
+        bg: "images/m8.jpg",
+        image: "images/m5.jpg",
+        song: "song2",
+        title: "My Dearest Meggy",
+        quote: "Every moment spent with thee is precious. Thou art truly a blessing."
+      }
+    ];
+
+    // Different messages & styles for the surprise button
+    const mainMessages = [
+      {
+        text: "Dearest Meggy,\n\nMy beloved sister!\nThou art a blessing unto me.\nClick upon the photos below... each one holdeth a special surprise made just for thee.\n\nI love thee dearly and am thankful to call thee my sister.\n\nThy Brother ❤️",
+        color: "#ff6b9d",
+        size: "1.5rem",
+        weight: "600"
+      },
+      {
+        text: "Sweetest Meggy,\n\nEvery day I thank God for giving me such a wonderful sister like thee.\nThou bringest light and joy into my life.\n\nWith all my love,\nThy Brother 💖",
+        color: "#a855f7",
+        size: "1.6rem",
+        weight: "700"
+      },
+      {
+        text: "My precious sister Meggy,\n\nThy kindness, thy smile, and thy heart are gifts I treasure deeply.\nMay the Lord continue to bless thee abundantly.\n\nForever grateful,\nThy Brother 🌸",
+        color: "#22c55e",
+        size: "1.55rem",
+        weight: "600"
+      }
+    ];
+
+    function createFloatingHearts(count = 22) {
+      const bg = document.getElementById('heartsBg');
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('floating-heart');
+        heart.innerHTML = '💗';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 10 + 14) + 's';
+        heart.style.animationDelay = '-' + (Math.random() * 25) + 's';
+        bg.appendChild(heart);
+        setTimeout(() => heart.remove(), 40000);
+      }
+    }
+
+    function createConfetti(amount = 140) {
+      const colors = ['#ff6b9d', '#a1c4fd', '#ffd93d', '#c44569'];
+      for (let i = 0; i < amount; i++) {
+        const c = document.createElement('div');
+        c.style.position = 'fixed';
+        c.style.zIndex = '999';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.top = '-20px';
+        c.style.width = Math.random() * 13 + 9 + 'px';
+        c.style.height = c.style.width;
+        c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        c.style.borderRadius = '50%';
+        document.body.appendChild(c);
+
+        const dur = Math.random() * 4.5 + 4;
+        c.animate([
+          { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+          { transform: `translateY(${window.innerHeight + 400}px) rotate(${Math.random() * 1000}deg)`, opacity: 0 }
+        ], { duration: dur * 1000, easing: 'linear' });
+        setTimeout(() => c.remove(), dur * 1100);
+      }
+    }
+
+    function playSong(songId) {
+      document.querySelectorAll('audio').forEach(a => { a.pause(); a.currentTime = 0; });
+      const audio = document.getElementById(songId);
+      if (audio) audio.play().catch(() => {});
+    }
+
+    function typeWriter(element, text, speed = 55) {
+      element.innerHTML = '';
+      let i = 0;
+      const timer = setInterval(() => {
+        if (i < text.length) {
+          element.innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
+          i++;
+        } else {
+          clearInterval(timer);
+        }
+      }, speed);
+    }
+
+    function unlockSurprise(index) {
+      currentStage = index;
+      const s = surprises[index];
+      if (!s) return;
+
+      document.getElementById('mainBody').style.backgroundImage = `url('${s.bg}')`;
+
+      document.getElementById('modalImage').src = s.image;
+      document.getElementById('modalTitle').textContent = s.title;
+
+      const quoteEl = document.getElementById('modalQuote');
+      quoteEl.style.opacity = '0';
+
+      const modal = document.getElementById('modal');
+      modal.style.display = 'flex';
+
+      // Image appears first
+      setTimeout(() => {
+        document.getElementById('modalImage').style.opacity = '1';
+        document.getElementById('modalTitle').style.opacity = '1';
+      }, 100);
+
+      // Text starts typing after delay
+      setTimeout(() => {
+        quoteEl.style.transition = 'opacity 0.8s';
+        quoteEl.style.opacity = '1';
+        typeWriter(quoteEl, s.quote);
+      }, 800);
+
+      createConfetti(160);
+      createFloatingHearts(28);
+      playSong(s.song);
+    }
+
+    function launchMainSurprise() {
+      surpriseClickCount++;
+      const msgDiv = document.getElementById('mainMessage');
+      const currentMsg = mainMessages[(surpriseClickCount - 1) % mainMessages.length];
+
+      // Play new song every time button is clicked
+      playSong("song3");
+
+      // Apply different style each time
+      msgDiv.style.color = currentMsg.color;
+      msgDiv.style.fontSize = currentMsg.size;
+      msgDiv.style.fontWeight = currentMsg.weight;
+
+      // Type the message
+      let i = 0;
+      const text = currentMsg.text;
+      msgDiv.innerHTML = '';
+
+      const timer = setInterval(() => {
+        if (i < text.length) {
+          msgDiv.innerHTML += text.charAt(i) === '\n' ? '<br>' : text.charAt(i);
+          i++;
+        } else {
+          clearInterval(timer);
+        }
+      }, 45);
+
+      msgDiv.classList.add('show');
+      createConfetti(110);
+      createFloatingHearts(20);
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+      
+      setTimeout(() => {
+        document.getElementById('modalImage').style.opacity = '0';
+        document.getElementById('modalTitle').style.opacity = '0';
+        document.getElementById('modalQuote').style.opacity = '0';
+        document.getElementById('modalQuote').innerHTML = '';
+      }, 400);
+    }
+
+    window.onload = () => {
+      createFloatingHearts(20);
+    };
+  </script>
+</body>
+</html>
